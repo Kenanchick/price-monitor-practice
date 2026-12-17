@@ -1,0 +1,11 @@
+{% macro pagination(page, has_next, endpoint, product_id=none) %}
+{% if page > 1 or has_next %}
+  <nav class="pagination" aria-label="Страницы">
+    {% for target, label, show in [(page - 1, '← Назад', page > 1), (page + 1, 'Дальше →', has_next)] %}
+      {% if show %}
+        <a href="{{ url_for(endpoint, page=target, product_id=product_id) if product_id else url_for(endpoint, page=target) }}">{{ label }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+{% endif %}
+{% endmacro %}

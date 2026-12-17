@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Новый товар · Мониторинг цен{% endblock %}
+{% block content %}
+  <a class="back" href="{{ url_for('index') }}">← К товарам</a>
+  <h1>Новый товар</h1>
+  <form method="post" class="panel form-panel">
+    <input type="hidden" name="csrf" value="{{ form_token() }}">
+    <label>Название
+      <input name="name" maxlength="120" required value="{{ request.form.get('name', '') }}">
+    </label>
+    <label>Артикул
+      <input name="sku" maxlength="40" required value="{{ request.form.get('sku', '') }}">
+    </label>
+    <fieldset>
+      <legend>Ссылки на товар</legend>
+      <p class="muted small">Укажите хотя бы одну карточку с тем же артикулом.</p>
+      {% for key, shop in shops.items() %}
+      <label>{{ shop.name }}
+        <input name="{{ key }}" type="url" maxlength="500" placeholder="https://{{ shop.host }}/…" value="{{ request.form.get(key, '') }}">
+      </label>
+      {% endfor %}
+    </fieldset>
+    <button>Добавить товар</button>
+  </form>
+{% endblock %}

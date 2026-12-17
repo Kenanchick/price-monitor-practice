@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Мониторинг цен{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="{{ url_for('index') }}">Мониторинг цен</a>
+      <nav aria-label="Разделы">
+        <a href="{{ url_for('index') }}" {% if request.endpoint in ('index', 'product', 'new_product') %}aria-current="page"{% endif %}>Товары</a>
+        <a href="{{ url_for('runs') }}" {% if request.endpoint == 'runs' %}aria-current="page"{% endif %}>Журнал</a>
+        <a href="{{ url_for('schedule') }}" {% if request.endpoint == 'schedule' %}aria-current="page"{% endif %}>Расписание</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+      <p class="notice {{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</p>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

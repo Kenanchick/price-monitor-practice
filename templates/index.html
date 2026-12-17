@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block head %}
+{% if latest and not latest.finished_at %}<meta http-equiv="refresh" content="6">{% endif %}
+{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <h1>Товары</h1>
+    <div class="actions">
+      <a class="button secondary" href="{{ url_for('new_product') }}">Добавить товар</a>
+      <form method="post" action="{{ url_for('collect') }}">
+        <input type="hidden" name="csrf" value="{{ form_token() }}">
+        <button {% if not products or (latest and not latest.finished_at) %}disabled{% endif %}>Собрать цены</button>
+      </form>
+    </div>
+  </div>
+  {% if latest %}
+    <p class="run-info">
+      {% if latest.status == 'running' %}
+        Идёт сбор цен. Результаты появятся автоматически.
+      {% elif latest.status == 'aborted' %}
+        Последний сбор прервался. <a href="{{ url_for('runs') }}">Открыть журнал</a>
+      {% else %}
+        Последний сбор {{ latest.finished_at | moment }} · Цен {{ latest.successes }} · Ошибок {{ latest.failures }}
+      {% endif %}
+    </p>
+  {% endif %}
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Товар</th><th>Мин. цена за всё время</th><th>Магазин</th><th>Дата фиксации</th></tr></thead>
+      <tbody>
+        {% for item in products %}
+        <tr>
+          <td>
+            <a class="item-link" href="{{ url_for('product', product_id=item.id) }}">{{ item.name }}</a>
+            <div class="muted small">{{ item.sku }} · Ссылок {{ item.offer_count }}</div>
+          </td>
+          <td class="price">{{ item.price | money }}</td>
+          <td>{{ shops[item.store_key].name if item.store_key else '—' }}</td>
+          <td class="soft-nowrap">{{ item.collected_at | moment }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="empty">Добавьте первый товар и укажите ссылки на магазины.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Расписание · Мониторинг цен{% endblock %}
+{% block content %}
+  <h1>Расписание</h1>
+  <form method="post" class="panel form-panel">
+    <input type="hidden" name="csrf" value="{{ form_token() }}">
+    <p class="schedule-status">{{ 'Сбор каждые ' ~ interval ~ ' мин.' if interval else 'Автоматический сбор отключён.' }}</p>
+    <label for="interval">Интервал в минутах</label>
+    <input id="interval" class="interval" type="number" name="interval" min="0" max="1440" step="1" value="{{ interval }}" required aria-describedby="interval-help">
+    <p class="muted small" id="interval-help">От 1 до 1440 минут. Введите 0, чтобы отключить расписание. Для сбора приложение должно быть запущено.</p>
+    <button>Сохранить</button>
+  </form>
+{% endblock %}

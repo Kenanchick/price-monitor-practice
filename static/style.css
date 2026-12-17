@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #24292e;
+  background: #f7f8fa;
+  --line: #dce1e7;
+  --muted: #56616f;
+  --blue: #2052a0;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--blue); text-underline-offset: .15em; }
+a:hover { text-decoration-thickness: 2px; }
+.wrap { width: min(1050px, calc(100% - 40px)); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); background: white; }
+.header-inner { min-height: 64px; display: flex; align-items: center; gap: 34px; flex-wrap: wrap; }
+.brand { color: #202630; font-weight: 720; text-decoration: none; }
+.header-inner nav { display: flex; gap: 22px; }
+.header-inner nav a { color: var(--muted); text-decoration: none; }
+.header-inner nav a:hover, .header-inner nav [aria-current] { color: var(--blue); }
+.header-inner nav [aria-current] { font-weight: 650; }
+main { padding-block: 34px 60px; }
+h1 { margin: 0 0 16px; font-size: 30px; line-height: 1.2; letter-spacing: -.025em; }
+h2 { margin: 28px 0 12px; font-size: 20px; line-height: 1.3; }
+p { margin: 0 0 14px; }
+.page-heading { display: flex; gap: 14px 20px; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 16px; }
+.page-heading h1 { margin: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.muted, .run-info, .empty { color: var(--muted); }
+.small { font-size: .875rem; }
+.run-info { font-size: .9rem; }
+.back { display: inline-block; margin-bottom: 12px; font-size: .9rem; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 7px; background: white; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .94rem; }
+th, td { padding: 12px 15px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: #f0f3f7; font-weight: 650; }
+tr:last-child td { border-bottom: 0; }
+.item-link { font-weight: 650; }
+.price { white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; }
+.soft-nowrap { white-space: nowrap; }
+.error-text { color: #a13726; overflow-wrap: anywhere; min-width: 130px; }
+.error-details { color: #a13726; }
+.error-details ul { padding-left: 18px; margin: 6px 0; min-width: 180px; }
+summary { cursor: pointer; }
+.notice { padding: 10px 13px; background: #eaf3ff; border: 1px solid #c2d6ee; border-radius: 6px; margin: 0 0 16px; }
+.notice.error { color: #8c241b; border-color: #ebc7c3; background: #fff3f1; }
+.panel { background: white; border: 1px solid var(--line); border-radius: 7px; padding: 18px; }
+.form-panel { width: min(100%, 590px); }
+label { display: block; font-size: .94rem; font-weight: 650; margin: 0 0 12px; }
+input, select { margin-top: 5px; width: 100%; background: white; color: inherit; border: 1px solid #aeb8c4; border-radius: 5px; padding: 8px 10px; font: inherit; }
+fieldset { border: 0; padding: 0; margin: 18px 0 4px; min-width: 0; }
+legend { font-size: 1.1rem; font-weight: 650; padding: 0; }
+button, .button { display: inline-flex; justify-content: center; border: 1px solid #2052a0; border-radius: 5px; padding: 7px 12px; background: #2052a0; color: white; font: inherit; font-size: .94rem; font-weight: 650; cursor: pointer; text-decoration: none; }
+button:hover:not(:disabled), .button:hover { background: #19427f; }
+.secondary { background: white; color: var(--blue); border-color: #a8bbd4; }
+.secondary:hover { background: #eaf3ff; }
+button:disabled { background: #657185; border-color: #657185; cursor: default; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid #2052a0; outline-offset: 3px; }
+.add-offer { margin-top: 15px; width: min(100%, 590px); }
+.add-offer > form { margin-top: 12px; }
+.interval { width: 115px; margin: 0 0 8px; }
+.schedule-status { font-weight: 650; }
+.pagination { display: flex; gap: 18px; margin-top: 14px; }
+
+@media (max-width: 650px) {
+  .wrap { width: calc(100% - 28px); }
+  .header-inner { padding-block: 12px; gap: 6px 20px; }
+  .header-inner nav { gap: 15px; }
+  main { padding-top: 24px; }
+  h1 { font-size: 26px; }
+  th, td { padding: 10px; }
+}

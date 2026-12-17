@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% from "pagination.html" import pagination %}
+{% block title %}Журнал · Мониторинг цен{% endblock %}
+{% block head %}
+{% if rows and rows[0].status == 'running' %}<meta http-equiv="refresh" content="6">{% endif %}
+{% endblock %}
+{% block content %}
+  <h1>Журнал сбора</h1>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Начало</th><th>Завершение</th><th>Запуск</th><th>Результат</th><th>Цен</th><th>Ошибок</th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td class="soft-nowrap">{{ row.started_at | moment }}</td>
+          <td class="soft-nowrap">{{ row.finished_at | moment }}</td>
+          <td>{{ 'Вручную' if row.trigger == 'manual' else 'По расписанию' }}</td>
+          <td>{{ {'running': 'В работе', 'completed': 'Завершён', 'aborted': 'Прерван'}[row.status] }}</td>
+          <td>{{ row.successes }}</td>
+          <td>
+            {% if row.failures %}
+            <details class="error-details">
+              <summary>{{ row.failures }}</summary>
+              <ul>
+              {% for error in errors[row.id] %}
+                <li>{{ error.collected_at | moment }} · {{ error.name }} · {{ shops[error.store_key].name }} · {{ error.error }}</li>
+              {% endfor %}
+              </ul>
+            </details>
+            {% else %}0{% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="empty">Сбор цен ещё не запускался.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {{ pagination(page, has_next, 'runs') }}
+{% endblock %}
