@@ -25,16 +25,14 @@ class Database:
 
     def initialize(self, catalog=()):
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        first_run = not self.path.exists()
         schema = Path(__file__).with_name("schema.sql")
         with self.connect() as connection:
             connection.execute("PRAGMA journal_mode = WAL")
-            if first_run:
-                connection.executescript(schema.read_text(encoding="utf-8"))
+            connection.executescript(schema.read_text(encoding="utf-8"))
+            if connection.execute("PRAGMA user_version").fetchone()[0] == 0:
                 for name, sku, offers in catalog:
                     self._add_product(connection, name, sku, offers)
-            else:
-                connection.executescript(schema.read_text(encoding="utf-8"))
+                connection.execute("PRAGMA user_version = 1")
             connection.execute(
                 "UPDATE runs SET status = 'aborted', finished_at = ? WHERE status = 'running'",
                 (now(),),
