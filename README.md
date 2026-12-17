@@ -13,6 +13,8 @@ python -m pip install -r requirements.txt
 python app.py
 ```
 
+В Windows PowerShell для активации окружения используется `.\.venv\Scripts\Activate.ps1`.
+
 Открыть [http://127.0.0.1:8001](http://127.0.0.1:8001).
 
 1. Нажать **Собрать цены** на странице «Товары».

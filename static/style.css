@@ -48,6 +48,8 @@ summary { cursor: pointer; }
 .panel { background: white; border: 1px solid var(--line); border-radius: 7px; padding: 18px; }
 .form-panel { width: min(100%, 590px); }
 label { display: block; font-size: .94rem; font-weight: 650; margin: 0 0 12px; }
+.form-field { margin-bottom: 12px; }
+.form-field label { margin-bottom: 0; }
 input, select { margin-top: 5px; width: 100%; background: white; color: inherit; border: 1px solid #aeb8c4; border-radius: 5px; padding: 8px 10px; font: inherit; }
 fieldset { border: 0; padding: 0; margin: 18px 0 4px; min-width: 0; }
 legend { font-size: 1.1rem; font-weight: 650; padding: 0; }

@@ -28,9 +28,10 @@
     <summary>Добавить ссылку на товар</summary>
     <form method="post" action="{{ url_for('add_offer', product_id=item.id) }}" class="form-panel">
       <input type="hidden" name="csrf" value="{{ form_token() }}">
-      <label>Магазин
-        <select name="store">{% for key, shop in remaining.items() %}<option value="{{ key }}">{{ shop.name }}</option>{% endfor %}</select>
-      </label>
+      <div class="form-field">
+        <label for="store">Магазин</label>
+        <select id="store" name="store">{% for key, shop in remaining.items() %}<option value="{{ key }}">{{ shop.name }}</option>{% endfor %}</select>
+      </div>
       <label>Ссылка на карточку
         <input type="url" name="url" maxlength="500" required>
       </label>
