@@ -5,6 +5,8 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 
 import requests
 from bs4 import BeautifulSoup
+from requests.adapters import HTTPAdapter
+from urllib3.util import Retry
 
 
 @dataclass(frozen=True)
@@ -43,11 +45,12 @@ def validate_url(key, url):
         raise PriceError("Выберите магазин из списка.")
     try:
         parts = urlsplit(url)
+        bare_host = shop.host.removeprefix("www.")
         valid = (
             len(url) <= 500
             and not any(char.isspace() for char in url)
             and parts.scheme == "https"
-            and parts.netloc.lower() in {shop.host, shop.host.removeprefix("www."), f"www.{shop.host.removeprefix('www.')}"}
+            and parts.netloc.lower() in {bare_host, f"www.{bare_host}"}
             and re.fullmatch(shop.product_path, parts.path)
         )
     except ValueError:
@@ -96,6 +99,8 @@ def fetch_price(key, url, sku):
     current = validate_url(key, url)
     try:
         with requests.Session() as session:
+            retry = Retry(total=1, connect=1, read=0, status=0, other=1)
+            session.mount("https://", HTTPAdapter(max_retries=retry))
             session.headers["User-Agent"] = "PriceMonitorPractice/1.0"
             for _ in range(4):
                 with session.get(current, timeout=(8, 12), allow_redirects=False, stream=True) as response:
